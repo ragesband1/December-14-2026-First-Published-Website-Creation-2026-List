@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Published Website Creation 2026 List</title>
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron & Rajdhani for VR Cyberpunk Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --neon-cyan: #00f3ff;
+      --neon-pink: #ff00ea;
+      --neon-purple: #9d00ff;
+      --neon-green: #00ff9d;
+      --neon-gold: #ffd000;
+      --bg-dark: #05070f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: #e6f7ff;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* 3D VR Perspective Grid Background */
+    .vr-scene {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 50% 25%, #121a3a 0%, #060814 60%, #020308 100%);
+      perspective: 900px;
+      overflow: hidden;
+    }
+
+    .vr-grid-floor {
+      position: absolute;
+      bottom: -25%;
+      left: -50%;
+      width: 200%;
+      height: 85%;
+      background-image:
+        linear-gradient(to right, rgba(0, 243, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 0, 234, 0.22) 1px, transparent 1px);
+      background-size: 55px 55px;
+      transform: rotateX(72deg);
+      transform-origin: center top;
+      animation: gridMove 14s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 95%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 95%);
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 55px; }
+    }
+
+    /* VR 3D Tilt Mode Class */
+    body.vr-mode-active .vr-stage {
+      transform: perspective(1200px) rotateX(2deg);
+      box-shadow: 0 0 60px rgba(0, 243, 255, 0.18), inset 0 0 40px rgba(255, 0, 234, 0.12);
+    }
+
+    .vr-stage {
+      transition: transform 1.2s ease, box-shadow 1.2s ease;
+    }
+
+    /* Scanline HUD Overlay */
+    .vr-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 243, 255, 0.025) 4px
+      );
+    }
+
+    /* =====================================================================
+       MANDATORY 2 SECONDS EASE ANIMATION GLOW FOR NEON BUTTONS & FLEX TITLES
+       ===================================================================== */
+    .neon-glow-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, rgba(13, 20, 48, 0.92), rgba(24, 10, 46, 0.92));
+      border: 1.5px solid rgba(0, 243, 255, 0.45);
+      color: #ffffff;
+      border-radius: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.15);
+      /* Exact 2-second ease animation glow transition */
+      transition: all 2s ease;
+      overflow: hidden;
+    }
+
+    .neon-glow-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-green), var(--neon-cyan));
+      background-size: 300% 300%;
+      z-index: -1;
+      opacity: 0;
+      border-radius: 16px;
+      transition: opacity 2s ease;
+      animation: neonBorderFlow 6s linear infinite;
+    }
+
+    .neon-glow-btn:hover,
+    .neon-glow-btn:focus-visible {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #00f3ff;
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.25), rgba(255, 0, 234, 0.28));
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.95), 0 0 24px rgba(255, 0, 234, 0.8);
+      box-shadow:
+        0 0 18px rgba(0, 243, 255, 0.85),
+        0 0 38px rgba(255, 0, 234, 0.65),
+        0 0 65px rgba(0, 255, 157, 0.45),
+        inset 0 0 18px rgba(0, 243, 255, 0.4);
+    }
+
+    .neon-glow-btn:hover::before {
+      opacity: 0.7;
+    }
+
+    /* Variant Neon Accents */
+    .neon-pink:hover {
+      border-color: #ff00ea;
+      box-shadow:
+        0 0 20px rgba(255, 0, 234, 0.9),
+        0 0 42px rgba(157, 0, 255, 0.75),
+        inset 0 0 18px rgba(255, 0, 234, 0.4);
+    }
+
+    .neon-green:hover {
+      border-color: #00ff9d;
+      box-shadow:
+        0 0 20px rgba(0, 255, 157, 0.9),
+        0 0 42px rgba(0, 243, 255, 0.75),
+        inset 0 0 18px rgba(0, 255, 157, 0.4);
+    }
+
+    .neon-gold:hover {
+      border-color: #ffd000;
+      box-shadow:
+        0 0 20px rgba(255, 208, 0, 0.9),
+        0 0 42px rgba(255, 0, 234, 0.75),
+        inset 0 0 18px rgba(255, 208, 0, 0.4);
+    }
+
+    @keyframes neonBorderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glassmorphic VR Table Styling */
+    .cyber-table-wrapper {
+      background: rgba(9, 14, 34, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(0, 243, 255, 0.35);
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 243, 255, 0.12);
+    }
+
+    .cyber-table th {
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.16), rgba(255, 0, 234, 0.16));
+      border-bottom: 1.5px solid rgba(0, 243, 255, 0.4);
+    }
+
+    .cyber-table tr {
+      border-bottom: 1px solid rgba(0, 243, 255, 0.15);
+      transition: background-color 0.6s ease;
+    }
+
+    .cyber-table tbody tr:hover {
+      background: rgba(0, 243, 255, 0.06);
+    }
+
+    /* Portal Pop-up Overlay & Dialog Box Below */
+    #portalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 4, 14, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #portalBackdrop.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    #portalDialog {
+      width: 100%;
+      max-width: 1200px;
+      height: 82vh;
+      background: linear-gradient(180deg, #0b1128 0%, #060918 100%);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 22px 22px 16px 16px;
+      box-shadow:
+        0 -10px 50px rgba(0, 243, 255, 0.35),
+        0 0 80px rgba(255, 0, 234, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(60px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 0.5rem;
+    }
+
+    #portalBackdrop.active #portalDialog {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Fullscreen Fireworks Canvas */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* AI Voice Equalizer Bars */
+    .voice-bar {
+      width: 4px;
+      height: 12px;
+      background: var(--neon-cyan);
+      border-radius: 999px;
+      transition: height 0.15s ease;
+    }
+
+    .speaking .voice-bar {
+      animation: eqPulse 0.45s ease-in-out infinite alternate;
+    }
+    .speaking .voice-bar:nth-child(2) { animation-delay: 0.1s; background: var(--neon-pink); }
+    .speaking .voice-bar:nth-child(3) { animation-delay: 0.2s; background: var(--neon-green); }
+    .speaking .voice-bar:nth-child(4) { animation-delay: 0.15s; background: var(--neon-gold); }
+    .speaking .voice-bar:nth-child(5) { animation-delay: 0.05s; background: var(--neon-cyan); }
+
+    @keyframes eqPulse {
+      0% { height: 5px; }
+      100% { height: 22px; }
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-black">
+
+  <!-- 3D VR Background Environment -->
+  <div class="vr-scene" aria-hidden="true">
+    <div class="vr-grid-floor"></div>
+  </div>
+  <div class="vr-scanlines" aria-hidden="true"></div>
+
+  <!-- Fireworks Animation Canvas (Triggers on Portal Dialog Outside Click) -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Main Interactive VR Stage -->
+  <div class="vr-stage relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Top VR HUD Control Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8 p-4 rounded-2xl bg-slate-950/80 border border-cyan-500/30 shadow-lg backdrop-blur-md">
+      <!-- AI Voice Status Indicator -->
+      <div id="aiVoiceHud" class="flex items-center gap-3">
+        <div class="flex items-end gap-1 h-6 px-2 py-1 rounded-lg bg-cyan-950/70 border border-cyan-400/40">
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+          <span class="voice-bar"></span>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-widest text-cyan-400 font-orbitron">Multi-Persona AI Voice</div>
+          <div id="currentPersonaLabel" class="text-sm font-semibold text-pink-300">Ready • 4 AI Voices Active</div>
+        </div>
+      </div>
+
+      <!-- Interactive VR, Music & Voice Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="musicToggleBtn" type="button" class="neon-glow-btn neon-pink px-4 py-2 text-xs sm:text-sm font-orbitron font-bold tracking-wider">
+          <span id="musicIcon">🎵</span>
+          <span id="musicText">VR SYNTH MUSIC: OFF</span>
+        </button>
+
+        <button id="vrModeBtn" type="button" class="neon-glow-btn neon-green px-4 py-2 text-xs sm:text-sm font-orbitron font-bold tracking-wider">
+          <span>🥽</span>
+          <span id="vrModeText">VR 3D HUD: ON</span>
+        </button>
+
+        <button id="testFireworksBtn" type="button" class="neon-glow-btn neon-gold px-4 py-2 text-xs sm:text-sm font-orbitron font-bold tracking-wider" title="Preview Fireworks & SFX">
+          <span>🎆</span>
+          <span>FIREWORKS FX</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Title Section -->
+    <section class="text-center mb-8">
+      <div class="inline-block px-4 py-1 mb-3 rounded-full border border-fuchsia-500/50 bg-fuchsia-950/40 text-fuchsia-300 text-xs sm:text-sm font-orbitron tracking-widest uppercase">
+        ★ DECEMBER 14, 2026 • CYBER WEB REPOSITORY PORTAL ★
+      </div>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-emerald-300 drop-shadow-[0_0_25px_rgba(0,243,255,0.45)]">
+        First Published Website Creation 2026 List
+      </h1>
+      <p class="mt-3 max-w-2xl mx-auto text-base sm:text-lg text-cyan-100/80">
+        I-click ang alinman sa <span class="text-cyan-300 font-bold">Flexbox Titles</span> sa Table upang marinig ang iba't ibang AI Voices at agad na buksan ang mismong live website portal sa ibaba!
+      </p>
+    </section>
+
+    <!-- Quick Flexbox Title Launcher Strip -->
+    <section class="mb-8" aria-label="Quick Flexbox Title Launcher">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="text-sm sm:text-base font-orbitron uppercase tracking-widest text-cyan-300">
+          ⚡ Instant Flexbox Title Launcher (2s Neon Glow)
+        </h2>
+        <span class="text-xs text-slate-400">Click any title to launch portal</span>
+      </div>
+      <div id="quickFlexLauncher" class="flex flex-wrap items-stretch justify-center gap-3">
+        <!-- Populated dynamically via JS to stay synced with Table -->
+      </div>
+    </section>
+
+    <!-- Main Table of 4 Website Creation Titles with Flexbox Interactive Triggers -->
+    <section class="cyber-table-wrapper rounded-3xl overflow-hidden mb-10">
+      <div class="p-4 sm:p-6 border-b border-cyan-500/30 flex flex-wrap items-center justify-between gap-2 bg-slate-950/60">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-full bg-cyan-400 animate-ping"></span>
+          <h2 class="text-lg sm:text-xl font-orbitron font-bold text-white tracking-wide">
+            2026 PUBLISHED WEBSITES DIRECTORY TABLE
+          </h2>
+        </div>
+        <span class="text-xs sm:text-sm font-orbitron text-emerald-300 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-400/40">
+          4 LIVE PORTALS ONLINE
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="cyber-table w-full text-left border-collapse">
+          <thead>
+            <tr class="font-orbitron text-xs sm:text-sm uppercase tracking-wider text-cyan-300">
+              <th class="py-4 px-4 sm:px-6 w-16 text-center">#</th>
+              <th class="py-4 px-4 sm:px-6">Website Title (Click Flexbox Title to Open Portal)</th>
+              <th class="py-4 px-4 sm:px-6 hidden md:table-cell">AI Voice Guide</th>
+              <th class="py-4 px-4 sm:px-6 text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="websitesTableBody" class="divide-y divide-cyan-500/15">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Embedded Mini-Preview / Status Dock -->
+    <footer class="text-center text-xs sm:text-sm text-cyan-200/60 pb-6">
+      <p>
+        Tip: Kapag nag-pop up ang Portal Browser dialog sa ibaba, <strong class="text-pink-400">i-click sa labas ng dialog box</strong> upang isara ito nang may <strong class="text-amber-300">Fireworks Animation &amp; Sound Effects!</strong>
+      </p>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       PORTAL BROWSER POP-UP DIALOG BELOW (CLICK OUTSIDE TO CLOSE + FIREWORKS)
+       ===================================================================== -->
+  <div id="portalBackdrop" role="dialog" aria-modal="true" aria-labelledby="portalModalTitle">
+    <div id="portalDialog">
+      <!-- Top Browser Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 border-b border-cyan-400/40">
+        <!-- Title & AI Persona Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          </div>
+          <div class="truncate">
+            <div class="text-[10px] font-orbitron uppercase tracking-widest text-cyan-400">
+              VR EMBEDDED WEB PORTAL BROWSER • <span id="modalVoiceTag" class="text-pink-400">AI ACTIVE</span>
+            </div>
+            <h3 id="portalModalTitle" class="text-sm sm:text-lg font-orbitron font-bold text-white truncate">
+              Loading Portal...
+            </h3>
+          </div>
+        </div>
+
+        <!-- Browser Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="reloadPortalBtn" type="button" class="neon-glow-btn px-3 py-1.5 text-xs font-orbitron font-bold">
+            🔄 RELOAD
+          </button>
+          <a id="externalTabLink" href="#" target="_blank" rel="noopener noreferrer" class="neon-glow-btn neon-green px-3 py-1.5 text-xs font-orbitron font-bold">
+            ↗ FULL TAB
+          </a>
+          <button id="closePortalBtn" type="button" class="neon-glow-btn neon-pink px-3 py-1.5 text-xs font-orbitron font-bold">
+            ✖ CLOSE
+          </button>
+        </div>
+      </div>
+
+      <!-- URL Address Bar -->
+      <div class="flex items-center gap-2 px-4 py-2 bg-slate-950/90 border-b border-cyan-500/20 text-xs">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-orbitron border border-emerald-500/40">HTTPS</span>
+        <input id="portalUrlInput" type="text" readonly class="w-full bg-slate-900/90 text-cyan-200 px-3 py-1.5 rounded-lg border border-cyan-500/30 font-mono text-xs focus:outline-none" value="" />
+      </div>
+
+      <!-- Live Embedded Website Frame -->
+      <div class="relative flex-1 w-full bg-slate-950">
+        <!-- Loading Spinner Overlay -->
+        <div id="iframeLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 z-10 pointer-events-none transition-opacity duration-500">
+          <div class="w-12 h-12 border-4 border-cyan-400 border-t-fuchsia-500 rounded-full animate-spin mb-3"></div>
+          <p class="font-orbitron text-xs sm:text-sm text-cyan-300 tracking-widest animate-pulse">
+            CONNECTING TO LIVE PORTAL STREAM...
+          </p>
+        </div>
+
+        <iframe
+          id="portalIframe"
+          title="Embedded Website Portal View"
+          class="w-full h-full border-0 bg-white"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+          loading="eager"
+        ></iframe>
+      </div>
+
+      <!-- Bottom Hint Strip -->
+      <div class="px-4 py-2 bg-slate-950 border-t border-cyan-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-cyan-200/80">
+        <span>🌐 Live Content Viewer Active</span>
+        <span class="text-pink-300 font-semibold">✨ Click anywhere OUTSIDE this dialog box to close with Fireworks!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       COMBINED JAVASCRIPT: DATA, AI VOICES, WEB AUDIO SYNTH, PORTAL & FIREWORKS
+       ===================================================================== -->
+  <script>
+    // 1. WEBSITE DIRECTORY DATA (Exact 4 Links + Clean Titles + Distinct AI Voice Personas)
+    const WEBSITES_DATA = [
+      {
+        id: 1,
+        title: "December 14, 2026 Publish Hub",
+        url: "https://ragesband1.github.io/December-14-2026-Publish-Hub/",
+        badge: "HUB CORE",
+        neonClass: "",
+        persona: {
+          name: "Commander Nova (Female AI)",
+          pitch: 1.22,
+          rate: 1.03,
+          preferFemale: true,
+          voiceIndexOffset: 0,
+          greeting: "Welcome! Opening December 14, 2026 Publish Hub right now inside your VR portal."
+        }
+      },
+      {
+        id: 2,
+        title: "VR NEXUS Cyber Web Publisher Permanent Repository OS",
+        url: "https://ragesband1.github.io/December-14-2026-VR-NEXUS-Cyber-Web-Publisher-Permanent-Repository-OS/",
+        badge: "NEXUS OS",
+        neonClass: "neon-pink",
+        persona: {
+          name: "Cyber Architect Jax (Deep Male AI)",
+          pitch: 0.78,
+          rate: 0.98,
+          preferFemale: false,
+          voiceIndexOffset: 1,
+          greeting: "System engaged. Launching VR NEXUS Cyber Web Publisher Permanent Repository OS."
+        }
+      },
+      {
+        id: 3,
+        title: "Shareable Story Shelf",
+        url: "https://shareable-story-shelf.lovable.app/",
+        badge: "STORY APP",
+        neonClass: "neon-green",
+        persona: {
+          name: "Aria Storyteller (Expressive AI)",
+          pitch: 1.35,
+          rate: 1.08,
+          preferFemale: true,
+          voiceIndexOffset: 2,
+          greeting: "Hello explorer! Loading Shareable Story Shelf into your interactive browser below."
+        }
+      },
+      {
+        id: 4,
+        title: "December 14, 2026 My Portal",
+        url: "https://ragesband1.github.io/December-14-2026-My-Portal/",
+        badge: "MY PORTAL",
+        neonClass: "neon-gold",
+        persona: {
+          name: "Professor Orion (British/Tech AI)",
+          pitch: 0.95,
+          rate: 1.02,
+          preferFemale: false,
+          voiceIndexOffset: 3,
+          greeting: "Access granted! Initializing December 14, 2026 My Portal for your session."
+        }
+      }
+    ];
+
+    // 2. WEB AUDIO API PROCEDURAL SOUND EFFECTS & AMBIENT VR SYNTH MUSIC
+    class CyberAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.musicPlaying = false;
+        this.musicTimer = null;
+        this.step = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      // Soft Neon Hover Chime
+      playHover() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (e) { /* Ignore autoplay block before first click */ }
+      }
+
+      // Futuristic Portal Launch Sweep
+      playPortalOpen() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+
+          // Rising synth sweep
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+
+          osc1.frequency.setValueAtTime(180, now);
+          osc1.frequency.exponentialRampToValueAtTime(760, now + 0.45);
+
+          osc2.frequency.setValueAtTime(270, now);
+          osc2.frequency.exponentialRampToValueAtTime(1140, now + 0.45);
+
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.52);
+          osc2.stop(now + 0.52);
+        } catch (e) {}
+      }
+
+      // Fireworks Explosion & Crackle Sound Effects
+      playFireworkBurst() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+
+          // Deep Boom
+          const boomOsc = this.ctx.createOscillator();
+          const boomGain = this.ctx.createGain();
+          boomOsc.type = 'sine';
+          boomOsc.frequency.setValueAtTime(150, now);
+          boomOsc.frequency.exponentialRampToValueAtTime(32, now + 0.55);
+
+          boomGain.gain.setValueAtTime(0.32, now);
+          boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+          boomOsc.connect(boomGain);
+          boomGain.connect(this.ctx.destination);
+          boomOsc.start(now);
+          boomOsc.stop(now + 0.62);
+
+          // Sparkling Crackle Noise
+          const bufferSize = this.ctx.sampleRate * 0.65;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.22));
+          }
+
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1800, now);
+          filter.Q.value = 1.4;
+
+          const crackleGain = this.ctx.createGain();
+          crackleGain.gain.setValueAtTime(0.24, now + 0.04);
+          crackleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+          whiteNoise.connect(filter);
+          filter.connect(crackleGain);
+          crackleGain.connect(this.ctx.destination);
+          whiteNoise.start(now + 0.04);
+        } catch (e) {}
+      }
+
+      // Toggle Ambient Cyberpunk Synth Arpeggio Loop
+      toggleMusic() {
+        this.init();
+        if (this.musicPlaying) {
+          this.musicPlaying = false;
+          clearInterval(this.musicTimer);
+          return false;
+        } else {
+          this.musicPlaying = true;
+          const notes = [110, 130.81, 146.83, 164.81, 196.00, 164.81, 146.83, 130.81];
+          this.musicTimer = setInterval(() => {
+            if (!this.musicPlaying) return;
+            const now = this.ctx.currentTime;
+            const freq = notes[this.step % notes.length];
+            this.step++;
+
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(650, now);
+
+            gain.gain.setValueAtTime(0.045, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.36);
+          }, 360);
+          return true;
+        }
+      }
+    }
+
+    const audioEngine = new CyberAudioEngine();
+
+    // 3. MULTI-PERSONA AI VOICE SYNTHESIZER (Different People Voices)
+    class MultiPersonaVoice {
+      constructor() {
+        this.voices = [];
+        this.hudEl = document.getElementById('aiVoiceHud');
+        this.labelEl = document.getElementById('currentPersonaLabel');
+        if ('speechSynthesis' in window) {
+          this.loadVoices();
+          window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+        }
+      }
+
+      loadVoices() {
+        this.voices = window.speechSynthesis.getVoices();
+      }
+
+      speak(persona, customText = null) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+
+        if (!this.voices.length) {
+          this.voices = window.speechSynthesis.getVoices();
+        }
+
+        const utterance = new SpeechSynthesisUtterance(customText || persona.greeting);
+        utterance.pitch = persona.pitch;
+        utterance.rate = persona.rate;
+        utterance.volume = 1.0;
+
+        // Pick distinct system voices so each link sounds like a different AI person
+        const englishVoices = this.voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+        const pool = englishVoices.length > 0 ? englishVoices : this.voices;
+
+        if (pool.length > 0) {
+          const chosenVoice = pool[persona.voiceIndexOffset % pool.length];
+          utterance.voice = chosenVoice;
+        }
+
+        utterance.onstart = () => {
+          this.hudEl.classList.add('speaking');
+          this.labelEl.textContent = `Speaking: ${persona.name}`;
+        };
+
+        utterance.onend = () => {
+          this.hudEl.classList.remove('speaking');
+          this.labelEl.textContent = `Last Voice: ${persona.name}`;
+        };
+
+        utterance.onerror = () => {
+          this.hudEl.classList.remove('speaking');
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    const aiVoice = new MultiPersonaVoice();
+
+    // 4. FULLSCREEN FIREWORKS ANIMATION ENGINE
+    class FireworksEngine {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.running = false;
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      launchCelebration(burstCount = 6) {
+        const colors = ['#00f3ff', '#ff00ea', '#00ff9d', '#ffd000', '#9d00ff', '#ff4d4d'];
+        for (let b = 0; b < burstCount; b++) {
+          setTimeout(() => {
+            const x = (0.18 + Math.random() * 0.64) * this.canvas.width;
+            const y = (0.15 + Math.random() * 0.45) * this.canvas.height;
+            const color = colors[b % colors.length];
+            this.createExplosion(x, y, color);
+            audioEngine.playFireworkBurst();
+          }, b * 240);
+        }
+      }
+
+      createExplosion(x, y, primaryColor) {
+        const count = 65;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 2.5 + Math.random() * 6.5;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.015,
+            color: i % 3 === 0 ? '#ffffff' : primaryColor,
+            size: 2.2 + Math.random() * 2.5
+          });
+        }
+        if (!this.running) {
+          this.running = true;
+          this.animate();
+        }
+      }
+
+      animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08; // gravity
+          p.vx *= 0.98;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+
+          this.ctx.save();
+          this.ctx.globalAlpha = p.alpha;
+          this.ctx.beginPath();
+          this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          this.ctx.fillStyle = p.color;
+          this.ctx.shadowBlur = 12;
+          this.ctx.shadowColor = p.color;
+          this.ctx.fill();
+          this.ctx.restore();
+        }
+
+        if (this.particles.length > 0) {
+          requestAnimationFrame(() => this.animate());
+        } else {
+          this.running = false;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    }
+
+    const fireworks = new FireworksEngine('fireworksCanvas');
+
+    // 5. RENDER TABLE + FLEXBOX TITLES & WIRE PORTAL BROWSER DIALOG
+    const tableBody = document.getElementById('websitesTableBody');
+    const quickFlexLauncher = document.getElementById('quickFlexLauncher');
+    const portalBackdrop = document.getElementById('portalBackdrop');
+    const portalDialog = document.getElementById('portalDialog');
+    const portalModalTitle = document.getElementById('portalModalTitle');
+    const modalVoiceTag = document.getElementById('modalVoiceTag');
+    const portalUrlInput = document.getElementById('portalUrlInput');
+    const portalIframe = document.getElementById('portalIframe');
+    const iframeLoader = document.getElementById('iframeLoader');
+    const externalTabLink = document.getElementById('externalTabLink');
+
+    let activeSite = null;
+
+    function openPortalModal(site) {
+      activeSite = site;
+      audioEngine.playPortalOpen();
+      aiVoice.speak(site.persona);
+
+      portalModalTitle.textContent = site.title;
+      modalVoiceTag.textContent = site.persona.name;
+      portalUrlInput.value = site.url;
+      externalTabLink.href = site.url;
+
+      // Show loading indicator and load URL inside embedded browser iframe
+      iframeLoader.style.opacity = '1';
+      portalIframe.src = site.url;
+
+      portalBackdrop.classList.add('active');
+    }
+
+    function closePortalModalWithFireworks() {
+      if (!portalBackdrop.classList.contains('active')) return;
+      portalBackdrop.classList.remove('active');
+
+      // Clear iframe src after transition to stop background audio
+      setTimeout(() => {
+        if (!portalBackdrop.classList.contains('active')) {
+          portalIframe.src = 'about:blank';
+        }
+      }, 450);
+
+      // Trigger Fireworks Animation + Fireworks Sound Effects + AI Farewell Voice
+      fireworks.launchCelebration(6);
+      aiVoice.speak(
+        {
+          name: "Celebration AI",
+          pitch: 1.25,
+          rate: 1.08,
+          voiceIndexOffset: 2
+        },
+        "Portal closed! Launching celebration fireworks!"
+      );
+    }
+
+    portalIframe.addEventListener('load', () => {
+      iframeLoader.style.opacity = '0';
+    });
+
+    // Populate Both Quick Flexbox Launcher & Structured Table
+    WEBSITES_DATA.forEach((site) => {
+      // A. Quick Flexbox Title Button
+      const flexBtn = document.createElement('button');
+      flexBtn.type = 'button';
+      flexBtn.className = `neon-glow-btn ${site.neonClass} flex-1 min-w-[230px] px-4 py-3 text-left justify-between`;
+      flexBtn.innerHTML = `
+        <span class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-0.5 text-[10px] font-orbitron font-bold rounded bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 shrink-0">0${site.id}</span>
+          <span class="font-bold text-sm sm:text-base truncate">${site.title}</span>
+        </span>
+        <span class="text-cyan-300 text-xs font-orbitron shrink-0">OPEN ▶</span>
+      `;
+      flexBtn.addEventListener('mouseenter', () => audioEngine.playHover());
+      flexBtn.addEventListener('click', () => openPortalModal(site));
+      quickFlexLauncher.appendChild(flexBtn);
+
+      // B. Table Row with Interactive Flexbox Title Trigger
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-4 px-4 sm:px-6 text-center font-orbitron font-bold text-cyan-400">
+          0${site.id}
+        </td>
+        <td class="py-4 px-4 sm:px-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" class="table-flex-trigger neon-glow-btn ${site.neonClass} px-5 py-3 text-sm sm:text-base font-bold text-left">
+              <span>🌐</span>
+              <span>${site.title}</span>
+            </button>
+          </div>
+        </td>
+        <td class="py-4 px-4 sm:px-6 hidden md:table-cell">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-950/60 border border-fuchsia-500/40 text-fuchsia-200">
+            🎙️ ${site.persona.name}
+          </span>
+        </td>
+        <td class="py-4 px-4 sm:px-6 text-right">
+          <span class="inline-block px-3 py-1 rounded-lg text-xs font-orbitron font-bold bg-cyan-950/80 border border-cyan-400/40 text-cyan-300">
+            ${site.badge}
+          </span>
+        </td>
+      `;
+
+      const rowTrigger = tr.querySelector('.table-flex-trigger');
+      rowTrigger.addEventListener('mouseenter', () => audioEngine.playHover());
+      rowTrigger.addEventListener('click', () => openPortalModal(site));
+
+      tableBody.appendChild(tr);
+    });
+
+    // 6. CLICK OUTSIDE DIALOG BOX -> CLOSE IMMEDIATELY + FIREWORKS + SOUND EFFECTS
+    portalBackdrop.addEventListener('click', (event) => {
+      // Only trigger when clicking outside the portalDialog box
+      if (!portalDialog.contains(event.target)) {
+        closePortalModalWithFireworks();
+      }
+    });
+
+    // Explicit Close Button inside Dialog
+    document.getElementById('closePortalBtn').addEventListener('click', () => {
+      closePortalModalWithFireworks();
+    });
+
+    // Reload Button inside Dialog
+    document.getElementById('reloadPortalBtn').addEventListener('click', () => {
+      if (activeSite) {
+        audioEngine.playHover();
+        iframeLoader.style.opacity = '1';
+        portalIframe.src = activeSite.url;
+      }
+    });
+
+    // Escape key support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && portalBackdrop.classList.contains('active')) {
+        closePortalModalWithFireworks();
+      }
+    });
+
+    // 7. TOP HUD BUTTONS: VR SYNTH MUSIC, VR 3D MODE, AND TEST FIREWORKS
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicText = document.getElementById('musicText');
+    musicToggleBtn.addEventListener('click', () => {
+      const isPlaying = audioEngine.toggleMusic();
+      musicText.textContent = isPlaying ? 'VR SYNTH MUSIC: ON' : 'VR SYNTH MUSIC: OFF';
+    });
+
+    const vrModeBtn = document.getElementById('vrModeBtn');
+    const vrModeText = document.getElementById('vrModeText');
+    document.body.classList.add('vr-mode-active');
+    vrModeBtn.addEventListener('click', () => {
+      audioEngine.playHover();
+      const active = document.body.classList.toggle('vr-mode-active');
+      vrModeText.textContent = active ? 'VR 3D HUD: ON' : 'VR 3D HUD: OFF';
+    });
+
+    document.getElementById('testFireworksBtn').addEventListener('click', () => {
+      fireworks.launchCelebration(5);
+    });
+  </script>
+</body>
+</html>
